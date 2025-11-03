@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Investor extends Model
+{
+    protected $fillable = ['user_id', 'agent_id'];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function agent()
+    {
+        return $this->belongsTo(Agent::class);
+    }
+    public function investors()
+    {
+        return $this->hasMany(Investor::class);
+    }
+}
